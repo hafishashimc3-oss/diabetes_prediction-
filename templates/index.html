@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body{
+            font-family: Arial;
+            background:#f2f2f2;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            width:350px;
+            box-shadow:0px 0px 10px gray;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:8px 0;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#007bff;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        h2{
+            text-align:center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Diabetes Prediction</h2>
+
+<form action="/predict" method="post">
+
+    <input type="number" step="any" name="bmi" placeholder="Enter BMI" required>
+
+    <input type="number" step="any" name="age" placeholder="Enter Age" required>
+
+    <input type="number" step="any" name="hba1c" placeholder="Enter HbA1c Level" required>
+
+    <input type="number" step="any" name="blood_glucose" placeholder="Enter Blood Glucose Level" required>
+
+
+    <button type="submit">
+        Predict
+    </button>
+
+</form>
+
+
+{% if prediction_text %}
+<h3>{{ prediction_text }}</h3>
+{% endif %}
+
+
+</div>
+
+</body>
+</html>
